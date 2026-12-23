@@ -1,9 +1,65 @@
-# Sprint 11 – The Professional Standard
-### Unit & Component Testing with Jest and React Testing Library
+# Cine-Stream - Storybook Design System
 
-Sprint 11 focuses on Quality Assurance (QA) automation by introducing Jest and React Testing Library into the existing Cine-Stream Next.js application.
+**Sprint 12 | Component Driven Development & Design Systems**
 
-The objective is to verify component rendering, user interactions, Redux integration, and asynchronous application behavior through automated tests.
+Cine-Stream is a movie discovery application built with Next.js and React. In Sprint 12, Storybook was integrated to develop, preview, document, and test reusable UI components independently from the main application.
+
+The goal was to establish a component-driven development workflow and maintain a consistent user interface.
+
+## Overview
+
+Storybook provides an isolated environment where individual UI components can be developed and viewed without running the complete application.
+
+This project integrates Storybook with three reusable Cine-Stream components:
+
+- **MovieCard** – Displays movie information, poster, rating, and favorite functionality.
+- **Navbar** – Provides application navigation, search, favorites count, and theme controls.
+- **FilterSidebar** – Provides category and price filters for browsing movies.
+
+## Features
+
+### 1. Component Isolation
+
+- Develop and preview components independently.
+- Test different component states without navigating through the complete application.
+- Maintain reusable UI components.
+
+### 2. Stories and Variants
+
+- MovieCard: Default, Favorited, NoPoster, LongTitle, LightTheme.
+- Navbar: Default, PopulatedSearchAndFavorites, FavoritesActive, LightTheme.
+- FilterSidebar: Default, ActiveFilters, EmptyResults, LightTheme.
+
+A total of **13 stories** are available.
+
+### 3. Args and Controls
+
+Storybook Controls allow component properties to be changed interactively.
+
+Examples:
+
+- Change movie title, rating, poster, and favorite state.
+- Modify Navbar search query and favorites count.
+- Change FilterSidebar category and price values.
+
+### 4. Light and Dark Themes
+
+- Global Storybook theme toolbar.
+- Light and dark theme previews.
+- Component-specific theme variants.
+- Existing application CSS variables are reused.
+
+### 5. Redux Integration
+
+Components that depend on Redux are rendered using isolated Redux store instances in Storybook.
+
+This prevents Storybook component previews from depending on the main application's running Redux state.
+
+### 6. Documentation and Static Build
+
+- Storybook Autodocs for component documentation.
+- Static Storybook generation using `build-storybook`.
+- Deployment configuration for hosting the static Storybook output.
 
 ## Tech Stack
 
@@ -11,116 +67,143 @@ The objective is to verify component rendering, user interactions, Redux integra
 - React
 - JavaScript
 - Redux Toolkit
+- Storybook 11
 - Jest
 - React Testing Library
-- @testing-library/user-event
-- @testing-library/jest-dom
-- jest-environment-jsdom
+- CSS
 - OMDb API
+- Vercel
 
-## Features & Implementation
+## Getting Started
 
-### Phase 1 – Environment Configuration & Unit Testing
-- Configured Jest using `next/jest`.
-- Configured jsdom as the browser testing environment.
-- Integrated React Testing Library and jest-dom.
-- Created component test suites for MovieCard, Navbar, and Search & Filters.
-- Verified component rendering, props, movie information, and navigation elements.
+### Prerequisites
 
-### Phase 2 – Interaction & Event Testing
-- Tested search input interactions using userEvent.
-- Tested favorite functionality using a real Redux store.
-- Verified Redux state updates after user interactions.
-- Tested theme switching between light and dark modes.
-- Tested category filtering and reset functionality.
-- Verified favorite button behavior in movie details.
+- Node.js
+- npm
 
-### Phase 3 – API Mocking & Coverage
-- Mocked network requests to avoid dependency on the live OMDb API during tests.
-- Tested asynchronous loading, successful responses, and API error handling.
-- Generated Jest coverage reports.
-- Evaluated coverage against the required 70% target.
+### Installation
 
-## Testing Commands
-
-Run all tests:
+Clone the repository:
 
 ```bash
-npm test
+git clone https://github.com/namanagarwal17/Cine-Stream-Storybook.git
+cd Cine-Stream-Storybook
 ```
 
-Run tests with coverage:
-
-```bash
-npm test -- --coverage
-```
-
-Run lint:
-
-```bash
-npm run lint
-```
-
-Build production application:
-
-```bash
-npm run build
-```
-
-## Project Structure
-
-```text
-Sprint-11/
-├── src/
-│   ├── app/
-│   └── components/
-├── tests/
-│   ├── MovieCard.test.jsx
-│   ├── Navbar.test.jsx
-│   └── SearchAndFilters.test.jsx
-├── jest.config.js
-├── jest.setup.js
-├── package.json
-├── README.md
-└── Prompts.md
-```
-
-*The structure above highlights the main testing-related files; additional application files may exist.*
-
-## Running Locally
-
-1. Clone the repository.
-2. Install dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Create `.env.local` and configure the required OMDb environment variables:
+### Environment Variables
+
+Create a `.env.local` file in the project root:
 
 ```env
-NEXT_PUBLIC_OMDB_API_KEY=your_api_key
+NEXT_PUBLIC_OMDB_API_KEY=your_omdb_api_key
 NEXT_PUBLIC_OMDB_BASE_URL=https://www.omdbapi.com
 ```
 
-4. Start the development server:
+Replace the API key placeholder with your own OMDb API key.
+
+Never commit `.env.local` or expose API keys publicly.
+
+## Available Commands
+
+### Run Next.js application
 
 ```bash
 npm run dev
 ```
 
-5. Open `http://localhost:3000`.
+Open `http://localhost:3000`.
+
+### Run Storybook
+
+```bash
+npm run storybook
+```
+
+Open `http://localhost:6006`.
+
+### Run Tests
+
+```bash
+npm test -- --watchAll=false
+```
+
+### Run ESLint
+
+```bash
+npm run lint
+```
+
+### Build Next.js application
+
+```bash
+npm run build
+```
+
+### Generate Static Storybook
+
+```bash
+npm run build-storybook
+```
+
+The generated static Storybook is available inside:
+
+```text
+storybook-static/
+```
+
+## Project Structure
+
+```text
+Cine-Stream-Storybook/
+│
+├── .storybook/
+│   ├── main.mjs
+│   └── preview.jsx
+│
+├── src/
+│   ├── app/
+│   ├── components/
+│   └── ...
+│
+├── public/
+├── storybook-static/
+│
+├── package.json
+├── vercel.json
+├── README.md
+└── Prompts.md
+```
+
+*The structure above highlights the important project directories; individual files may vary.*
+
+## Deployment
+
+Storybook is configured for static deployment using Vercel.
+
+- Build command: `npm run build-storybook`
+- Output directory: `storybook-static`
+- Configuration: `vercel.json`
+
+**Live Storybook:** Add the deployed Vercel URL here after deployment.
 
 ## Learning Outcomes
 
-- Understanding automated testing in React and Next.js.
-- Configuring Jest and jsdom.
-- Writing unit and component tests.
-- Simulating user interactions.
-- Testing Redux-connected components.
-- Mocking asynchronous API requests.
-- Understanding test coverage and regression prevention.
+Through this sprint, I learned:
 
-## Objective
+- Component Driven Development.
+- Storybook setup and configuration with Next.js.
+- Creating stories for reusable React components.
+- Using Args and Controls for interactive component previews.
+- Implementing Light and Dark theme previews.
+- Integrating Redux-dependent components into isolated environments.
+- Generating and preparing static Storybook builds for deployment.
 
-Build confidence in application reliability by validating UI components, application state, and user interactions through automated testing.
+---
+
+**Sprint 12 — Component Driven Development & Design Systems**
